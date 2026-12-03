@@ -20,6 +20,7 @@ def build_context(data):
     context["application_date"] = format_date(data["application_date"])
     context["is_priority"] = bool(data.get("is_priority"))
     context["remarks"] = data.get("remarks", "")
+    context["reference_number"] = data.get("reference_number", "")
     items = []
     for item in data["items"]:
         new_item = {}
