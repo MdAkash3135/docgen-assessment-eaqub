@@ -6,6 +6,7 @@ from pathlib import Path
 
 from docxtpl import DocxTemplate
 
+from app.ai_summary import generate_summary
 from app.utils import calculate_total, format_amount, format_date, safe_filename
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,6 +35,7 @@ def build_context(data):
     context["total"] = total
     context["total_display"] = format_amount(total, currency)
     context["item_count"] = len(data["items"])
+    context["summary"] = generate_summary(context)
     return context
 
 
