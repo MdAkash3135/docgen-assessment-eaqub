@@ -13,9 +13,12 @@ def calculate_total(items):
     return round(total, 2)
 
 
-def format_amount(amount):
-    """Format a money amount for display, e.g. 1500.5 -> '1,500.50'."""
-    return f"{amount:,.2f}"
+def format_amount(amount, currency=""):
+    """Format a money amount for display, e.g. 1500.5 -> 'BDT 1,500.50'."""
+    formatted = f"{amount:,.2f}"
+    if currency:
+        return f"{currency} {formatted}"
+    return formatted
 
 
 def format_date(date_string):

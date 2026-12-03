@@ -21,17 +21,18 @@ def build_context(data):
     context["is_priority"] = bool(data.get("is_priority"))
     context["remarks"] = data.get("remarks", "")
     context["reference_number"] = data.get("reference_number", "")
+    currency = data.get("currency", "")
     items = []
     for item in data["items"]:
         new_item = {}
         new_item["description"] = item["description"]
         new_item["amount"] = item["amount"]
-        new_item["amount_display"] = format_amount(item["amount"])
+        new_item["amount_display"] = format_amount(item["amount"], currency)
         items.append(new_item)
     context["items"] = items
     total = calculate_total(data["items"])
     context["total"] = total
-    context["total_display"] = format_amount(total)
+    context["total_display"] = format_amount(total, currency)
     context["item_count"] = len(data["items"])
     return context
 
