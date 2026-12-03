@@ -1,0 +1,17 @@
+[project]
+name = "docgen-assessment"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MdAkash3135", email = "mdeaqubmia@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+docgen-assessment = "docgen_assessment:main"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
